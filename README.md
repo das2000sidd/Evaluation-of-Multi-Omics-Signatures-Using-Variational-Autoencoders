@@ -179,7 +179,6 @@ This is **late latent fusion** rather than a joint multimodal VAE.
 ## Results
 
 ### Independent Test Set
-
 All models were evaluated on the same independent test cohort of 86 samples.
 
 | Model       | Latent dimensions | Validation AUC | Validation accuracy |   Test AUC | Test accuracy |
@@ -230,8 +229,6 @@ Therefore, within this 86-sample test cohort, the observed differences in AUC do
 The results nevertheless demonstrate that CNV and methylation contain substantial ER-status-related information, while the additional modalities do not consistently improve classification when combined with the already highly informative RNA representation.
 
 ## Interpretation
-
-
 RNA-seq generated a highly predictive latent representation. However, CNV and methylation independently contained useful predictive information. Thus, Combining latent representations produced high-performing classifiers. However, multimodal fusion did not consistently improve AUC over RNA alone. The differences between the models were small relative to the uncertainty estimated from the test cohort. Multimodal integration changed predictions for individual samples, providing an opportunity to investigate cases where additional molecular modalities either supported or contradicted the RNA-based prediction.
 
 The project demonstrates utility o representation learning and multimodal integration for better patient stratification,
@@ -253,28 +250,24 @@ Change in predicted probability after multimodal fusion
 This allows individual rescues and errors introduced by multimodal integration to be examined rather than relying solely on aggregate AUC.
 
 ## Reproducibility
-
 The analysis uses a fixed random seed and sample-level split to maintain consistent train, validation and test cohorts.
 
 The final test cohort is kept fixed across all seven VAE configurations to enable paired comparisons.
 
-Technologies
+## Technologies
 Python
 PyTorch
 scikit-learn
 NumPy
 pandas
 Matplotlib
-TCGA/GDC data
-Variational Autoencoders
-Autoencoders
 PCA
 Logistic Regression
 Bootstrap resampling
-Limitations
+
+## Limitations
 
 **This analysis has several important limitations:**
-
 The final multi-omics cohort contains only 285 samples.
 The independent test set contains 86 samples.
 TCGA-BRCA is a heterogeneous cohort containing multiple breast cancer subtypes.
@@ -285,7 +278,6 @@ External validation on an independent cohort has not been performed.
 
 
 **Conclusion**
-
 This project demonstrates an end-to-end workflow for multi-omics representation learning using variational autoencoders.
 
 Modality-specific VAEs generated informative low-dimensional representations from RNA-seq, CNV and DNA methylation data. RNA-seq produced a highly predictive representation for ER-status classification, while CNV and methylation also contained substantial predictive information.
